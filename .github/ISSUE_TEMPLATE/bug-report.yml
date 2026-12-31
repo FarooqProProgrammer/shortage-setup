@@ -17,8 +17,8 @@ body:
     attributes:
       label: Which part?
       options:
-        - lean-token-setup skill
-        - lean-plugins skill
+        - shortage-setup skill
+        - shortage-plugins skill
         - usage command or script
         - help
         - benchmark scripts

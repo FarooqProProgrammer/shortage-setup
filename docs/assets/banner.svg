@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Shortage Setup: spend fewer tokens in Claude Code">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e8456b"/></linearGradient></defs>
+  <rect width="1200" height="300" rx="28" fill="#1d1420"/>
+  <rect x="64" y="70" width="160" height="160" rx="36" fill="url(#g)"/>
+  <g fill="#fff7f0">
+    <rect x="97" y="111" width="94" height="20" rx="10"/>
+    <rect x="97" y="140" width="67" height="20" rx="10" opacity=".85"/>
+    <rect x="97" y="169" width="41" height="20" rx="10" opacity=".7"/>
+  </g>
+  <g font-family="ui-sans-serif,system-ui,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="268" y="152" font-size="78" font-weight="800" fill="#fff7f0">Shortage Setup</text>
+    <text x="272" y="206" font-size="30" fill="#ffb48a">Set up once. Spend fewer tokens in Claude Code.</text>
+  </g>
+</svg>

@@ -12,16 +12,16 @@ Either. Claude Code's docs say a project `CLAUDE.md` can be `./CLAUDE.md` or `./
 Some editor panels do not support `/plugin`. Run the same commands in a terminal without the slash: `claude plugin marketplace add ...`, `claude plugin install ...`.
 
 **Can plugins enable themselves automatically when needed?**
-No. A plugin cannot be hot-loaded in a running session; changes take effect after `/reload-plugins` or a restart, and the docs describe no hook that changes which plugins load. `lean-plugins` can suggest enabling a disabled plugin and apply it when you approve.
+No. A plugin cannot be hot-loaded in a running session; changes take effect after `/reload-plugins` or a restart, and the docs describe no hook that changes which plugins load. `shortage-plugins` can suggest enabling a disabled plugin and apply it when you approve.
 
 **Can it keep my plugins updated automatically?**
-Not by itself. Auto-update is a Claude Code setting you control (off by default for third-party marketplaces). `lean-plugins` has an update check that asks before every update, because an update runs new code from the plugin author.
+Not by itself. Auto-update is a Claude Code setting you control (off by default for third-party marketplaces). `shortage-plugins` has an update check that asks before every update, because an update runs new code from the plugin author.
 
-**Is `lean-plugins` global or per project?**
+**Is `shortage-plugins` global or per project?**
 Per project. It uses `--scope local`, which writes `.claude/settings.local.json` in that project. Other projects keep their plugins.
 
 **Does it remove or uninstall anything?**
-No. It only disables plugins locally and can re-enable them. It never edits user-wide or managed settings and never touches `lean-token-setup` itself.
+No. It only disables plugins locally and can re-enable them. It never edits user-wide or managed settings and never touches `shortage-setup` itself.
 
 **Does this actually save tokens?**
 It depends on what you do. In one measured project (details and limits in `benchmark/RESULTS.md`): no detectable change on a plain prompt, none from trimming three small plugins (about 21% lower from trimming seven large ones on a trivial prompt), much lower cost on fan-out tasks when the prompt named the `Explore` agent and the override was present (Sonnet $0.33 vs $1.43, Opus $0.59 vs $2.64 on one task), and no effect from the env var in two later replications. `worker`, `reviewer` and the template rules showed no benefit in small tests. Small samples, one project. Measure your own with `benchmark/`.
@@ -39,12 +39,12 @@ Because the plugins we disabled cost about 1k tokens against roughly 80k of fixe
 Little. A plain prompt measured the same before and after within noise. The savings we saw were on tasks that spawn subagents.
 
 **Can it show how many tokens the plugin saved, live?**
-Not honestly. "Saved" means the difference from the same work run without the plugin, which a live session can't know. Repricing the cheaper-model tokens at the main model's rate overshot in our test (42% estimated, 30% measured). What it can show is what ran: `/lean-token-usage:usage` (a separate plugin, because it contains a script) prints tokens per model for the latest session, subagents included, with a bar for the share on other models. If you pass `--price-ratio <R>` (your own assumption) it adds a clearly labeled tentative upper-bound estimate; treat that as a rough guide, not a result. It reads Claude Code's transcript files (model names and token counts only, never message text) and was tested on synthetic transcripts in the observed format, not yet end to end inside Claude Code.
+Not honestly. "Saved" means the difference from the same work run without the plugin, which a live session can't know. Repricing the cheaper-model tokens at the main model's rate overshot in our test (42% estimated, 30% measured). What it can show is what ran: `/shortage-usage:usage` (a separate plugin, because it contains a script) prints tokens per model for the latest session, subagents included, with a bar for the share on other models. If you pass `--price-ratio <R>` (your own assumption) it adds a clearly labeled tentative upper-bound estimate; treat that as a rough guide, not a result. It reads Claude Code's transcript files (model names and token counts only, never message text) and was tested on synthetic transcripts in the observed format, not yet end to end inside Claude Code.
 
 **Why do I have to name the `Explore` agent?**
 In an earlier test of the older `explorer` agent it was used in 2 of 3 unprompted runs and 3 of 3 when named. In a later test of the `Explore` override (60 runs on a public repo, prompts that named no agent, Sonnet and Opus) no run delegated to any subagent, with or without the override. So the override can only save money when Claude actually delegates; naming it in your request is how you make that happen. The delegation template and `CLAUDE.md` template say to name it.
 
-**What does `/lean-token-setup:help` do?**
+**What does `/shortage-setup:help` do?**
 Prints what each command does and how to check it. It is marked so its description does not load into context (the plugin inspector estimated about 20 tokens always-on for it).
 
 **Will cheaper subagent models make results worse?**
@@ -66,4 +66,4 @@ It is MIT-licensed; keep the license notice. This project is unofficial and not 
 Open an issue (there are forms for a bug report and for a benchmark report) or a pull request. Benchmark results with your Claude Code version, main model and repo size are especially welcome, including results where nothing changed. Remove private names, paths and secrets first (see `benchmark/README.md` and `CONTRIBUTING.md`).
 
 **How do I update the plugin?**
-Run `/lean-token-setup:update` (or, in any terminal, `claude plugin marketplace update lean-token-tools` and `claude plugin update lean-token-setup@lean-token-tools`), then `/reload-plugins`. An update runs new code from the author, so read the CHANGELOG first. The skill also offers to remove files that version 0.8.0 created and later versions no longer need.
+Run `/shortage-setup:update` (or, in any terminal, `claude plugin marketplace update shortage-tools` and `claude plugin update shortage-setup@shortage-tools`), then `/reload-plugins`. An update runs new code from the author, so read the CHANGELOG first. The skill also offers to remove files that version 0.8.0 created and later versions no longer need.

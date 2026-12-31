@@ -1,5 +1,9 @@
 # Changelog
 
+## Rename to Shortage Setup
+- `lean-token-setup` is now `shortage-setup`, `lean-token-usage` is `shortage-usage`, the marketplace `lean-token-tools` is `shortage-tools`, and the `lean-plugins` skill is `shortage-plugins`. New icon, banner and README header. Entries below use the old names.
+- Marker comments are now `<!-- shortage-setup:... -->`. Blocks written under the old markers are not recognised: delete them by hand before running setup again.
+
 ## 0.11.0 (lean-token-setup)
 - Setup (new Step 4a) now also creates a project agent `.claude/agents/editor.md` (Sonnet, tools Read/Edit/Write/Grep/Glob/Bash, 25 turn cap, asks for raw check output, stops on an ambiguous brief), next to the Haiku `Explore` agent. It is never overwritten if it exists. Copy: `templates/agents/editor.md`. The CLAUDE.md block's edit line now names `editor` and tells the main thread to verify with `git diff` and a re-run of the check; the update skill offers to create the file if the block names it.
 - UNTESTED, and not a saving claim. Our nearly identical `worker` agent on Sonnet cost about 30% more than editing in the main thread (8 and 40 file edits, rounds 4 and 5, `benchmark/RESULTS.md`) with no gain in correctness, and Claude delegated only when an agent was named. `editor` is added because the owner prefers edits on Sonnet. A small council review (three Haiku reviewers) raised: cost may rise, the CLAUDE.md rule may be ignored, Bash plus Write can change any file and an agent can report a check it did not run. Mitigations in this version: named agent, exact-files brief, raw check output, main-thread verification. Not done: restricting Bash, or measuring `editor`.

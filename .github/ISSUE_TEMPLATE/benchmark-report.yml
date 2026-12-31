@@ -8,7 +8,7 @@ body:
       value: |
         Thank you. Honest results help most, including ones where nothing changed.
         **Remove private information first**: repo and company names, file paths, secrets, tokens.
-        Method: see [benchmark/README.md](https://github.com/Abhilashgupta2706/lean-token-setup/blob/main/benchmark/README.md). Work in a copy of your repo.
+        Method: see [benchmark/README.md](https://github.com/FarooqProProgrammer/shortage-setup/blob/main/benchmark/README.md). Work in a copy of your repo.
   - type: input
     id: cc_version
     attributes:
@@ -38,7 +38,7 @@ body:
         - Subagent env var (optional extra)
         - worker / reviewer agents (optional extras)
         - CLAUDE.md changes
-        - lean-plugins (plugins disabled for the project)
+        - shortage-plugins (plugins disabled for the project)
         - Other
   - type: textarea
     id: summary

@@ -1,9 +1,9 @@
 ---
-name: lean-token-setup
+name: shortage-setup
 description: One-time setup that audits and slims CLAUDE.md, routes Claude Code subagents to cheaper models with turn caps, and adds terse coding rules, to cut token use. Run at the start of a project.
 ---
 
-# Lean Token Setup
+# Shortage Setup
 
 Run once per project (safe to re-run; it is idempotent). Goal: spend fewer tokens by (1) keeping always-loaded context small, (2) sending mechanical work to cheaper models, (3) stopping runaway loops, (4) avoiding rewrites and guessing.
 
@@ -26,13 +26,13 @@ Slash commands are run by the user, not by you. Ask them to run `/context` in a 
 Write money amounts in this block as `USD 0.65`, never with a dollar sign directly before a digit: Claude Code treats a dollar sign plus a number in a skill as a placeholder for the words typed after the command, which corrupted the text in testing.
 CLAUDE.md is the file Claude reads every session, so the plugin puts its short guidance there. The block below is under 16 lines. Most lines say measured or Anthropic's advice; the delegation and short-reply lines are the owner's stated preference and are labeled as not a measured saving (our tests found worker agents (the same idea as `editor`) cost more on small edits and no routing rule saved money, so say that plainly to the user). Respect Step -1 first (home directory).
 1. Look for `./CLAUDE.md` and `./.claude/CLAUDE.md` (use whichever exists; if both exist, ask which one).
-2. If the file already contains `<!-- lean-token-setup:project:start -->`: replace only the text between the start and end markers with the current block, and tell the user (a re-run updates the block and nothing else).
+2. If the file already contains `<!-- shortage-setup:project:start -->`: replace only the text between the start and end markers with the current block, and tell the user (a re-run updates the block and nothing else).
 3. If no CLAUDE.md exists: create `./CLAUDE.md` containing the block, then a `# Project facts` heading with the stack, run/test/build commands and key paths ONLY if you can read them from the repo (package.json, README, Makefile); never invent them, and mark unknown lines `<fill in>`. Tell the user what you created.
 4. If a CLAUDE.md exists without our markers, ask the user to choose ONE (make the `<name>.bak` copy only when they pick (a) or (b), never for (c); do nothing until they answer): (a) add the block at the TOP of the existing file, leaving every other line unchanged (recommended); (b) overwrite the file with the block plus project facts you can read from the repo (the old content stays in the .bak); (c) skip and leave it alone. 
 5. Say plainly: the block adds about 350 tokens to every session; it is advice the model may follow or ignore, and its effect as a whole has not been measured. To remove it, delete the lines between the markers.
 ```
-<!-- lean-token-setup:project:start -->
-## Token habits (lean-token-setup)
+<!-- shortage-setup:project:start -->
+## Token habits (shortage-setup)
 - Main thread: keep it for thinking, on the model you selected. Sonnet at the default effort is enough for routine work (measured: an Opus main thread cost 1.7 to 2.6 times as much for the same results); use /model opus for hard design or reasoning.
 - Reading or searching many files or folders: use the Explore agent by name, one per folder, in parallel. Measured: this was the one big saving (for example USD 0.65 vs USD 3.35 on 20 folders).
 - Delegation (your preference, not a measured saving): read-only work (reading or searching files and code, fetching web pages, inspecting a database or logs) goes to Haiku agents: the Explore agent for files and code, an agent with model haiku for the rest. Use several agents in parallel when the work splits.
@@ -41,7 +41,7 @@ CLAUDE.md is the file Claude reads every session, so the plugin puts its short g
 - Replies: short by default, one-line progress notes, no recap of steps. Write a long answer only when the task needs one.
 - Effort: low showed no clear saving in our tests. Avoid max and xhigh for routine work (Anthropic's advice that max can overthink; we did not measure xhigh).
 - Between unrelated tasks use /clear; on long ones use /compact (Anthropic's advice, not measured by us).
-<!-- lean-token-setup:project:end -->
+<!-- shortage-setup:project:end -->
 ```
 
 ## Step 2: Slim the rest of CLAUDE.md (optional, after Step 1b)
@@ -73,18 +73,18 @@ List installed plugins, MCP servers and skills visible in the project and user c
 This step edits files OUTSIDE the project, in `~/.claude/`. Offer it once, say that plainly, and do it only after a clear yes. Skip it if the user declines or if the block below is already present and unchanged.
 
 1. If `~/.claude/CLAUDE.md` exists, copy it to `~/.claude/CLAUDE.md.bak` first. Create the file if it does not exist.
-2. If the file already contains the line `<!-- lean-token-setup:start -->`, replace only the text between the start and end markers. Otherwise append this block. Never change any other line:
+2. If the file already contains the line `<!-- shortage-setup:start -->`, replace only the text between the start and end markers. Otherwise append this block. Never change any other line:
 ```
-<!-- lean-token-setup:start -->
-## Delegation (lean-token-setup)
+<!-- shortage-setup:start -->
+## Delegation (shortage-setup)
 - Send read-heavy work (searching, reading many files, listing usages, summarizing) to the `Explore` agent by name. Keep design, decisions and final edits in the main thread.
 - Do not split work whose parts depend on each other (design, refactors across shared code); one thread keeps it consistent.
 - Use one agent per independent read task; do not spawn more than needed.
 - When a task is finished and the conversation is long, say once, in one line, that /clear or /compact would lower cost. Do not repeat it.
-<!-- lean-token-setup:end -->
+<!-- shortage-setup:end -->
 ```
 3. Do NOT create any agent file in `~/.claude/agents/`. A user-level `Explore` override was not tested (a project-level one was; a plugin-shipped one did not override the built-in). Projects set up with Step 4 get the cheap `Explore`; elsewhere the name refers to the built-in `Explore`, which runs on the main model.
-4. Tell the user exactly what you changed. Say that the block adds roughly 150 tokens to every session in every project, that it is advice the model may ignore (in 60 unprompted runs on a public repo no run delegated at all, with or without the override), that its effect has not been measured yet, and that it does not split creative or interdependent work on purpose. To undo: delete the text between the markers. If an earlier version of this plugin created `~/.claude/agents/explorer.md`, that file can be deleted too. Suggest measuring with `/lean-token-usage:usage` on similar tasks with and without it.
+4. Tell the user exactly what you changed. Say that the block adds roughly 150 tokens to every session in every project, that it is advice the model may ignore (in 60 unprompted runs on a public repo no run delegated at all, with or without the override), that its effect has not been measured yet, and that it does not split creative or interdependent work on purpose. To undo: delete the text between the markers. If an earlier version of this plugin created `~/.claude/agents/explorer.md`, that file can be deleted too. Suggest measuring with `/shortage-usage:usage` on similar tasks with and without it.
 
 ## Step 3: Subagent model env var (OPTIONAL, off by default; do not add it unless the user asks)
 Two replications (Opus main, 5 runs then 3 runs per arm, the second reading each subagent's model from transcripts) showed this variable did NOT change which model subagents ran on, so it is no longer part of the default setup. If the user still wants it, merge into `./.claude/settings.json` (do not overwrite existing keys):

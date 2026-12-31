@@ -6,7 +6,7 @@ This is the only measurement published so far. It is a single multi-app reposito
 
 - Work was done in a **copy** of the repo, never the original.
 - Every run: `claude -p "<task>" --model <sonnet|opus> --output-format json --permission-mode plan --no-session-persistence`, started from the copy, runs one after another. The same flags were used before and after.
-- "Before" = the copy as it was. "After" = the same copy after running `lean-token-setup` and `lean-plugins` (details below).
+- "Before" = the copy as it was. "After" = the same copy after running `shortage-setup` and `shortage-plugins` (details below).
 - "Prompt tokens" = input + cache read + cache creation, summed over **all models** in `modelUsage`. The top-level `usage` field covers only the main thread and hides subagent work.
 - Cost is taken from the JSON. It moves with cache state (about 15% between identical runs), so compare token totals first. A difference smaller than the spread between baseline runs is not reported as a saving.
 
@@ -52,7 +52,7 @@ Not shown:
 - Any saving from trimming three plugins (expected about 1%, below what these runs can detect). Slimming `CLAUDE.md` was not tried: the file was already tiny.
 - Any saving on tasks without subagents. Test 1 (no subagents) did not change.
 - The env var has no effect when the main model is already Sonnet (test 4 baseline, where subagents inherit Sonnet).
-- Effects of the terse working rules, the turn caps, or `lean-plugins` on answer quality. Not tested.
+- Effects of the terse working rules, the turn caps, or `shortage-plugins` on answer quality. Not tested.
 - Behavior of the built-in `Explore` agent with the variable set: not established (test 5 recorded no subagents after the setup).
 
 ## Quality and confounds
@@ -83,7 +83,7 @@ Method: `claude -p --output-format json`, plan mode (acceptEdits plus `--allowed
 | `reviewer` on 3 planted bugs | 3 of 3 found in every run; Sonnet $0.331 vs $0.262; Opus $2.500 vs $0.551 (3 runs). |
 | CLAUDE.md template rules on the review task | 3 of 3 found in every run; $0.252 vs $0.262. |
 | Disabling 7 large plugins (about 11k always-on tokens), prompt "OK", Sonnet | $0.167 vs $0.212; cost ranges did not overlap, prompt-token ranges did. |
-| `lean-token-usage` report script | Per-model totals matched the raw transcripts and the CLI exactly (needs de-duplication by message id). Subagent transcripts not exercised. |
+| `shortage-usage` report script | Per-model totals matched the raw transcripts and the CLI exactly (needs de-duplication by message id). Subagent transcripts not exercised. |
 
 Not tested: the global rule, the CLAUDE.md rewrite, large real tasks, other operating systems, quality beyond the scripted checks. `subagent_stats.spawned` in the JSON disagreed with `modelUsage` in several runs; trust `modelUsage`.
 

@@ -18,8 +18,8 @@ Goal: measure on YOUR repo whether the setup reduces usage. One published exampl
 1. Make a copy of the repo and `cd` into it.
 2. **Baseline:** `bash /path/to/benchmark/run.sh baseline 3 sonnet` (add a second phase with `opus` if relevant).
 3. Apply the setup in the copy (run the skills), reload, start a new chat.
-4. **After:** `bash /path/to/benchmark/run.sh lean 3 sonnet` (same count and model).
-5. Compare: `bash summarize.sh baseline` and `bash summarize.sh lean`. Needs `jq`.
+4. **After:** `bash /path/to/benchmark/run.sh shortage 3 sonnet` (same count and model).
+5. Compare: `bash summarize.sh baseline` and `bash summarize.sh shortage`. Needs `jq`.
 6. To check the model routing, look at the models listed per run in the summary: with the setting working and an Opus main model, a Sonnet entry should appear for subagent tasks.
 
 `tasks.txt` is read-only on purpose (plan mode blocks edits). Lines starting with `#` are skipped; lines starting with `[after-only]` run only in non-baseline phases because they use the agents the setup creates. Edit the tasks to match your own work.

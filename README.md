@@ -1,8 +1,28 @@
-# lean-token-setup
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Shortage Setup: spend fewer tokens in Claude Code" width="100%">
+</p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Version 0.8.1](https://img.shields.io/badge/version-0.8.1-informational) ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen) ![Unofficial community project](https://img.shields.io/badge/unofficial-community-lightgrey)
+<h1 align="center">shortage-setup</h1>
 
-[What it does](#what-it-does) | [What we measured](#what-we-measured) | [Install](#install) | [Docs](#docs) | [Share your results](#share-your-results) | [Contributing](CONTRIBUTING.md) | [Privacy](PRIVACY.md)
+<p align="center">
+  <img src="https://img.shields.io/badge/license-MIT-e8456b?style=flat-square" alt="License: MIT">
+  <img src="https://img.shields.io/badge/version-0.11.0-ff8a3d?style=flat-square" alt="Version 0.11.0">
+  <img src="https://img.shields.io/badge/PRs-welcome-ff8a3d?style=flat-square" alt="PRs welcome">
+  <img src="https://img.shields.io/badge/unofficial-community-lightgrey?style=flat-square" alt="Unofficial community project">
+</p>
+
+<p align="center">
+  <a href="#what-it-does">What it does</a> · <a href="#what-we-measured">What we measured</a> · <a href="#install">Install</a> · <a href="#docs">Docs</a> · <a href="#share-your-results">Share your results</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="PRIVACY.md">Privacy</a>
+</p>
+
+| Command | What you get |
+|---|---|
+| `/shortage-setup:shortage-setup` | One-time project setup |
+| `/shortage-setup:shortage-plugins` | Per-project plugin profile |
+| `/shortage-setup:help` | What every command does |
+| `/shortage-usage:usage` | Tokens per model (separate plugin) |
+
+---
 
 ## What it does
 
@@ -19,11 +39,11 @@ A small, unofficial community tool for people who use **Claude Code** and want t
 7. **Prompts a before/after `/context` check** so you can see the change.
 8. **Optionally adds a global delegation rule (asks first, edits files outside the project).** After a clear yes it adds a short block to your user-level `~/.claude/CLAUDE.md` (backup first, between marker comments) telling Claude to name the `Explore` agent for read-heavy work and keep design in the main thread. It adds about 150 tokens to every session, is advice the model can ignore, and its effect is **not measured yet**. Undo: delete the text between the markers.
 
-**Second skill: `lean-plugins`** (per-project plugin profile). It lists your installed plugins with their token cost, proposes which to disable for the current project, and applies it with project-local scope so other projects are untouched. You can say "enable X here" or "disable X here" at any time, and it can check for plugin updates (it always asks first). Limits: changes take effect after `/reload-plugins` or a restart (a plugin cannot be hot-loaded mid-session), and background auto-update is a Claude Code setting that you control, not this repo. Run it with `/lean-token-setup:lean-plugins`.
+**Second skill: `shortage-plugins`** (per-project plugin profile). It lists your installed plugins with their token cost, proposes which to disable for the current project, and applies it with project-local scope so other projects are untouched. You can say "enable X here" or "disable X here" at any time, and it can check for plugin updates (it always asks first). Limits: changes take effect after `/reload-plugins` or a restart (a plugin cannot be hot-loaded mid-session), and background auto-update is a Claude Code setting that you control, not this repo. Run it with `/shortage-setup:shortage-plugins`.
 
-**Help: `/lean-token-setup:help`** prints what every command does and how it helps. It is marked so its description does not load into context.
+**Help: `/shortage-setup:help`** prints what every command does and how it helps. It is marked so its description does not load into context.
 
-**Separate plugin: `lean-token-usage`** adds `/lean-token-usage:usage`, which shows tokens per model (main thread and subagents) for the project's latest session, read from Claude Code's transcripts, with a bar for the share of tokens that ran on other models (measured), split into subagents and main-thread turns after a model switch, plus a one-line hint for very long sessions. It shows what ran, not what was "saved": true savings would need the same work run again without the plugin, which a live session cannot know. If you add `--price-ratio <R>` (your own assumption of how many times pricier the main model is) it also prints a clearly labeled **tentative** upper-bound estimate; in our one test that method said 42% where the measured saving was 30%. It is separate because it contains a script and Anthropic's directory accepts scripts only from Verified organizations. Install: `claude plugin install lean-token-usage@lean-token-tools`. It has been run once end to end on a real session (one project); that run exposed a misleading summary line that 0.1.1 fixes.
+**Separate plugin: `shortage-usage`** adds `/shortage-usage:usage`, which shows tokens per model (main thread and subagents) for the project's latest session, read from Claude Code's transcripts, with a bar for the share of tokens that ran on other models (measured), split into subagents and main-thread turns after a model switch, plus a one-line hint for very long sessions. It shows what ran, not what was "saved": true savings would need the same work run again without the plugin, which a live session cannot know. If you add `--price-ratio <R>` (your own assumption of how many times pricier the main model is) it also prints a clearly labeled **tentative** upper-bound estimate; in our one test that method said 42% where the measured saving was 30%. It is separate because it contains a script and Anthropic's directory accepts scripts only from Verified organizations. Install: `claude plugin install shortage-usage@shortage-tools`. It has been run once end to end on a real session (one project); that run exposed a misleading summary line that 0.1.1 fixes.
 
 Not affiliated with or endorsed by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic, PBC.
 
@@ -41,17 +61,17 @@ Not affiliated with or endorsed by Anthropic. "Claude" and "Claude Code" are tra
 **As a plugin**
 
 ```
-/plugin marketplace add Abhilashgupta2706/lean-token-setup
-/plugin install lean-token-setup@lean-token-tools
+/plugin marketplace add FarooqProProgrammer/shortage-setup
+/plugin install shortage-setup@shortage-tools
 ```
 
 If your editor panel does not support `/plugin`, run the same commands in a terminal without the leading slash, as `claude plugin marketplace add ...` and `claude plugin install ...`.
 
-Then run the skill from your project (the plugin prefix is the plugin name): `/lean-token-setup:lean-token-setup`
+Then run the skill from your project (the plugin prefix is the plugin name): `/shortage-setup:shortage-setup`
 
 **As a plain skill (no plugin)**
 
-Copy `plugins/lean-token-setup/skills/lean-token-setup/` into `~/.claude/skills/` (all projects) or `<project>/.claude/skills/` (one project).
+Copy `plugins/shortage-setup/skills/shortage-setup/` into `~/.claude/skills/` (all projects) or `<project>/.claude/skills/` (one project).
 
 **Manual (no skill at all)**
 
@@ -82,13 +102,13 @@ So in this test the benefit came from **routing subagent work**, not from shrink
 ## What is NOT proven
 
 - **No general savings number.** The figures above come from one project and small samples. `benchmark/` has a protocol and scripts so you can measure your own repo; please send a PR with your results.
-- **The biggest fixed costs are outside this tool:** system tools (~18k) and MCP tools and instructions (15k to 30k in our sessions), and, for people who keep one long conversation going, the conversation itself: every turn re-reads it. In one real session of ours a single long Opus conversation was about 82% of all prompt tokens and subagents under 1%. No setting here fixes that; `/clear` between tasks and `/compact` for long ones do. `lean-plugins` does not change MCP connectors or personal skills.
+- **The biggest fixed costs are outside this tool:** system tools (~18k) and MCP tools and instructions (15k to 30k in our sessions), and, for people who keep one long conversation going, the conversation itself: every turn re-reads it. In one real session of ours a single long Opus conversation was about 82% of all prompt tokens and subagents under 1%. No setting here fixes that; `/clear` between tasks and `/compact` for long ones do. `shortage-plugins` does not change MCP connectors or personal skills.
 - **The global delegation rule is new and unmeasured.** It is advice the model can ignore, it adds about 150 tokens to every session, and splitting work across cheap agents can lower quality or raise total tokens when the parts depend on each other (the rule says not to split those cases).
 - **Cheaper models can do worse work.** Haiku/Sonnet subagents are fine for searching and mechanical edits, but switch an agent's `model` to `opus` or `inherit` if it needs real reasoning. In real use the older read-only `explorer` (no `ls`, only Read, Grep and Glob) listed 3 of the repo's top-level folders because Glob results are capped, and the main model had to re-check. Use it for targeted lookups, not inventories of large directories, and verify answers that claim to be complete.
 - **The subagent env var has had bug reports** when combined with a subagent's own `model` field, and it does not change the built-in `Explore` agent (stated in Anthropic's docs and confirmed in a 3-run test). Confirm which model ran, for example from `modelUsage` in `claude -p --output-format json`.
 - **Rules in `CLAUDE.md` are advice**, and the model may ignore them. `maxTurns` and the model setting are enforced by the tool.
 - **Path-scoped rules syntax can change.** The skill tells the model to check the current docs before writing them.
-- **`lean-plugins` relevance judgments can be wrong.** It decides from plugin descriptions and project file names, defaults to keep when unsure, and never applies anything without your approval.
+- **`shortage-plugins` relevance judgments can be wrong.** It decides from plugin descriptions and project file names, defaults to keep when unsure, and never applies anything without your approval.
 - Plugin validation, local install and the project-local `plugin disable` command were tested on Claude Code 2.1.340; the benchmark ran on 2.1.334. Settings and field names change between versions; check the current docs.
 
 ## Share your results
@@ -96,6 +116,8 @@ So in this test the benefit came from **routing subagent work**, not from shrink
 This tool improves only if people measure it on real projects, including when it does nothing. Please open a **Benchmark report** issue (a form guides you) or a pull request adding a row to the table in [benchmark/README.md](benchmark/README.md). Include your Claude Code version, main model and repo size, and remove private names, paths and secrets first. Negative and "no change" results are as useful as good ones. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
+
+Shortage Setup is based on [lean-token-setup](https://github.com/Abhilashgupta2706/lean-token-setup) by Abhilash Gupta (MIT). The benchmark results in this repository were measured by that project, under its earlier names.
 
 The four working rules are a short paraphrase in the spirit of the widely shared community `CLAUDE.md` inspired by Andrej Karpathy's public remarks on LLM coding pitfalls (MIT-licensed repo; this project is not affiliated with Karpathy or that repo). Token-saving tactics here (slim `CLAUDE.md`, cheaper subagent models, scoped briefs, splitting rules by area) are common community practice and are described in Anthropic's public Claude Code documentation.
 

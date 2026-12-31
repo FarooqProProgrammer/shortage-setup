@@ -9,7 +9,7 @@
 # skipped when the label is "baseline" (they need agents the setup creates).
 # Tasks are read-only on purpose: --permission-mode plan blocks edits.
 set -euo pipefail
-label="${1:?label required (e.g. baseline or lean)}"
+label="${1:?label required (e.g. baseline or shortage)}"
 runs="${2:-3}"
 model="${3:-sonnet}"
 here="$(cd "$(dirname "$0")" && pwd)"

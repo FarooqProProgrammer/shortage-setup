@@ -1,9 +1,9 @@
 {
-  "name": "lean-token-usage",
+  "name": "shortage-usage",
   "description": "Read-only report of tokens per model (main thread and subagents) for a Claude Code project's latest session, read from local transcripts.",
   "version": "0.1.2",
   "author": {
-    "name": "Abhilash Gupta"
+    "name": "FarooqProProgrammer"
   },
   "license": "MIT",
   "keywords": [
@@ -13,6 +13,6 @@
     "models",
     "report"
   ],
-  "homepage": "https://github.com/Abhilashgupta2706/lean-token-setup",
-  "repository": "https://github.com/Abhilashgupta2706/lean-token-setup"
+  "homepage": "https://github.com/FarooqProProgrammer/shortage-setup",
+  "repository": "https://github.com/FarooqProProgrammer/shortage-setup"
 }
